@@ -4,7 +4,7 @@ go 1.27.0
 
 require (
 	dario.cat/mergo v1.0.2
-	github.com/Shopify/ejson v1.6.2
+	github.com/Shopify/ejson v1.7.0
 	github.com/apex/log v1.9.0
 	github.com/aws/aws-sdk-go-v2 v1.49.0
 	github.com/aws/aws-sdk-go-v2/config v1.33.26
