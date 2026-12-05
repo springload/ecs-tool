@@ -18,7 +18,7 @@ require (
 	github.com/fujiwara/ecsta v0.8.2
 	github.com/spf13/cobra v1.10.2
 	github.com/spf13/viper v1.21.0
-	golang.org/x/crypto v0.59.0
+	golang.org/x/crypto v0.60.0
 )
 
 require (
