@@ -18,4 +18,4 @@ jobs:
       pull-requests: write
     steps:
       - name: Autolabel PR
-        uses: release-drafter/release-drafter/autolabeler@v7
+        uses: release-drafter/release-drafter/autolabeler@v8
