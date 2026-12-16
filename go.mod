@@ -8,11 +8,11 @@ require (
 	github.com/apex/log v1.9.0
 	github.com/aws/aws-sdk-go-v2 v1.51.0
 	github.com/aws/aws-sdk-go-v2/config v1.34.1
-	github.com/aws/aws-sdk-go-v2/service/cloudwatchlogs v1.94.1
-	github.com/aws/aws-sdk-go-v2/service/ec2 v1.355.1
+	github.com/aws/aws-sdk-go-v2/service/cloudwatchlogs v1.95.0
+	github.com/aws/aws-sdk-go-v2/service/ec2 v1.356.0
 	github.com/aws/aws-sdk-go-v2/service/ec2instanceconnect v1.46.1
 	github.com/aws/aws-sdk-go-v2/service/ecr v1.72.1
-	github.com/aws/aws-sdk-go-v2/service/ecs v1.108.1
+	github.com/aws/aws-sdk-go-v2/service/ecs v1.109.0
 	github.com/aws/aws-sdk-go-v2/service/ssm v1.86.1
 	github.com/aws/aws-sdk-go-v2/service/sts v1.57.1
 	github.com/fujiwara/ecsta v0.8.2
