@@ -15,19 +15,18 @@ jobs:
     steps:
       - name: Update release draft
         uses: release-drafter/release-drafter@v7
-        env:
-          GITHUB_TOKEN: ${{ secrets.CICD_TOKEN }}
 
   publish-if-security-fix:
     needs: update-release-draft
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
+      pull-requests: read
     steps:
       - name: Check if pushed commit's PR was a security fix
         id: check
         env:
-          GH_TOKEN: ${{ secrets.CICD_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
@@ -37,10 +36,23 @@ jobs:
 
           echo "is_security=$IS_SECURITY" >> "$GITHUB_OUTPUT"
 
+      # An App token, not GITHUB_TOKEN: releases published with GITHUB_TOKEN
+      # don't trigger release.yml.
+      - name: create GitHub App token
+        id: app-token
+        if: steps.check.outputs.is_security == 'true'
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ secrets.RELEASE_APP_CLIENT_ID }}
+          private-key: ${{ secrets.RELEASE_APP_PEM }}
+          owner: springload
+          repositories: ecs-tool
+          permission-contents: write
+
       - name: Publish current draft release
         if: steps.check.outputs.is_security == 'true'
         env:
-          GH_TOKEN: ${{ secrets.CICD_TOKEN }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
