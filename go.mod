@@ -3,7 +3,7 @@ module github.com/springload/ecs-tool
 go 1.27.0
 
 require (
-	dario.cat/mergo v1.0.2
+	dario.cat/mergo v1.1.0
 	github.com/Shopify/ejson v1.7.2
 	github.com/apex/log v1.9.0
 	github.com/aws/aws-sdk-go-v2 v1.51.2
